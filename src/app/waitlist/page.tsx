@@ -4,7 +4,6 @@ import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import FloatingImage from "@/components/landing/FloatingImage";
 import RiseFromBehind from "@/components/landing/RiseFromBehind";
-import WaitlistProof from "@/components/landing/WaitlistProof";
 import WaitlistForm from "@/components/landing/WaitlistForm";
 import DriveApp from "@/components/product/DriveApp";
 import { TezzeractText } from "@/components/ui/TezzeractText";
@@ -60,9 +59,8 @@ export default function WaitlistPage() {
           </TezzeractText>
         </div>
 
-        {/* The card runs down behind the app window (drawn in front), so it looks like it comes from behind it. */}
-        <RiseFromBehind className="tz-beam relative z-0 mx-auto mt-10 w-full max-w-lg rounded-[28px] border border-white/10 bg-[linear-gradient(30deg,#131313_0%,#00245a_100%)] p-6 pb-24 shadow-2xl shadow-black/60 sm:rounded-[32px] sm:p-9 sm:pb-28">
-          <WaitlistProof />
+        {/* The form rises from behind the app window (drawn in front). The card has no fill or border now. */}
+        <RiseFromBehind className="relative z-0 mx-auto mt-10 w-full max-w-lg p-6 pb-24 sm:p-9 sm:pb-28">
           <WaitlistForm />
         </RiseFromBehind>
 
