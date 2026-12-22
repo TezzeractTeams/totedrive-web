@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import SmoothScroll from "@/components/SmoothScroll";
 import HeadingReveal from "@/components/HeadingReveal";
 import CustomCursor from "@/components/landing/CustomCursor";
-import WaitlistModal from "@/components/landing/WaitlistModal";
 import { SITE_URL } from "@/lib/site";
 
 // Brand primary typeface. It also backs --font-manrope (see globals.css), which the
@@ -39,7 +38,6 @@ export default function RootLayout({
         <CustomCursor />
         <HeadingReveal />
         {children}
-        <WaitlistModal />
       </body>
     </html>
   );

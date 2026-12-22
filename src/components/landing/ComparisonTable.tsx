@@ -53,7 +53,7 @@ export function ComparisonHero({
           {intro}
         </TezzeractText>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href="#get-started">
+          <a href="/waitlist">
             <TezzeractButton>Get started free</TezzeractButton>
           </a>
           {secondary}

@@ -247,7 +247,7 @@ export default function CostCalculator({
             </span>
           </div>
 
-          <a href="#get-started" className="mt-6 inline-block font-sans">
+          <a href="/waitlist" className="mt-6 inline-block font-sans">
             <TezzeractButton>Start storing {formatGb(gb)}</TezzeractButton>
           </a>
         </div>
