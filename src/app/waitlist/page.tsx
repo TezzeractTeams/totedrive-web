@@ -60,7 +60,7 @@ export default function WaitlistPage() {
         </div>
 
         {/* The form rises from behind the app window (drawn in front). The card has no fill or border now. */}
-        <RiseFromBehind className="relative z-0 mx-auto mt-10 w-full max-w-lg p-6 pb-24 sm:p-9 sm:pb-28">
+        <RiseFromBehind className="relative z-0 mx-auto mt-2 w-full max-w-lg p-6 pb-36 sm:p-9 sm:pb-40">
           <WaitlistForm />
         </RiseFromBehind>
 

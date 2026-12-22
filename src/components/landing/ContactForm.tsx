@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 const TOPICS = ["General question", "Pricing and billing", "Technical support", "Security", "Something else"];
 
 const FIELD =
-  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-light text-white placeholder:text-white/35 outline-none transition-colors focus:border-[#00A9EE]/70 focus:bg-white/[0.06]";
+  "block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-light text-white placeholder:text-white/35 outline-none transition-colors focus:border-transparent focus:bg-white/[0.06]";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -58,24 +58,28 @@ export default function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-normal text-white/80">
           Name
-          <input name="name" type="text" required autoComplete="name" placeholder="Your name" className={FIELD} />
+          <span className="tz-field-edge relative block">
+            <input name="name" type="text" required autoComplete="name" placeholder="Your name" className={FIELD} />
+          </span>
         </label>
         <label className="grid gap-2 text-sm font-normal text-white/80">
           Email
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@company.com"
-            className={FIELD}
-          />
+          <span className="tz-field-edge relative block">
+            <input
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="you@company.com"
+              className={FIELD}
+            />
+          </span>
         </label>
       </div>
 
       <label className="grid gap-2 text-sm font-normal text-white/80">
         Topic
-        <span className="relative block">
+        <span className="tz-field-edge relative block">
           <select
             name="topic"
             defaultValue={TOPICS[0]}
@@ -98,13 +102,15 @@ export default function ContactForm() {
 
       <label className="grid gap-2 text-sm font-normal text-white/80">
         Message
-        <textarea
-          name="message"
-          required
-          rows={6}
-          placeholder="How can we help?"
-          className={`${FIELD} resize-y`}
-        />
+        <span className="tz-field-edge relative block">
+          <textarea
+            name="message"
+            required
+            rows={6}
+            placeholder="How can we help?"
+            className={`${FIELD} resize-y`}
+          />
+        </span>
       </label>
 
       <div className="flex justify-start sm:justify-end">
