@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 // Launch countdown for the waitlist page. Change LAUNCH to move the date (the +05:30 is Sri Lanka time,
 // so everyone sees the same moment). Each digit rolls up when it changes.
-const LAUNCH = "2027-01-12T00:00:00+05:30";
+const LAUNCH = "2027-01-20T12:00:00+05:30";
 
 function parts(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -57,21 +57,21 @@ function Unit({ label, value, pad }: { label: string; value: number; pad: number
   const text = String(value).padStart(pad, "0");
   return (
     <div className="flex flex-col items-center">
-      <div className="flex text-[clamp(2.25rem,7vw,4.5rem)] font-sans font-light leading-none tracking-tight text-white/80">
+      <span className="mb-1.5 text-[10px] font-light uppercase text-white/45">{label}</span>
+      <div className="flex text-[clamp(1.125rem,3.5vw,2.25rem)] font-sans font-light leading-none tracking-tight text-white/80">
         {text.split("").map((ch, i) => (
           <Digit key={text.length - i} value={ch} still={still} />
         ))}
       </div>
-      <span className="mt-3 text-xs font-light uppercase text-white/45">{label}</span>
     </div>
   );
 }
 
 function Colon() {
   return (
-    <span aria-hidden className="mx-1 mt-[0.9em] flex flex-col gap-2 self-start text-white/70 sm:mx-3 sm:gap-3">
-      <span className="size-1 rounded-full bg-current sm:size-1.5" />
-      <span className="size-1 rounded-full bg-current sm:size-1.5" />
+    <span aria-hidden className="mx-0.5 mt-[2.6em] flex flex-col gap-1 self-start text-white/70 sm:mx-1.5 sm:gap-1.5">
+      <span className="size-0.5 rounded-full bg-current sm:size-[3px]" />
+      <span className="size-0.5 rounded-full bg-current sm:size-[3px]" />
     </span>
   );
 }
