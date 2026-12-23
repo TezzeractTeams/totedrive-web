@@ -232,7 +232,7 @@ export default function Navbar() {
         {NAV_LINKS.after.map((link) => (
           <TopLink key={link.href} {...link} />
         ))}
-        <a href="#get-started">
+        <a href="/waitlist">
           <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-base font-normal tracking-[-0.03em] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
         </a>
         <button

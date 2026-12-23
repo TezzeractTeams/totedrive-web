@@ -17,7 +17,7 @@ import { SITE_NAME } from "@/lib/site";
 import { TEAM } from "@/lib/team";
 import { CASES, CLIENTS, GALLERY, GALLERY_HERO, STORY, TESTIMONIALS, VALUES } from "@/lib/company";
 
-const title = "Company — ToteDrive";
+const title = "About ToteDrive — Meet the Tezzeract Team";
 const description = "Meet the Tezzeract team behind ToteDrive, pay-as-you-go cloud storage.";
 
 export const metadata: Metadata = {
@@ -44,6 +44,7 @@ function SectionHeading({ children, intro }: { children: ReactNode; intro?: stri
 }
 
 const SHOW_CLIENT_SECTIONS: boolean = false;
+const SHOW_BEHIND_THE_SCENES: boolean = false;
 
 export default function CompanyPage() {
   return (
@@ -84,15 +85,15 @@ export default function CompanyPage() {
       {/* Our story: the founders' own words, heading on the left on wide screens. */}
       <section className="px-6 py-16">
         <div className={`${WIDE} grid gap-8 md:grid-cols-[1fr_2fr] md:gap-14`}>
-          {/* The Tezzeract wordmark stands in for the "Our story" text; the words stay for screen readers. */}
+          {/* The Tezzeract mark stands in for the "Our story" text; the words stay for screen readers. */}
           <h2>
             <span className="sr-only">{STORY.heading}: Tezzeract</span>
             <Image
-              src="/images/brand/tezzeract-wordmark.png"
+              src="/images/brand/tezzeract-mark.png"
               alt=""
-              width={645}
-              height={89}
-              className="h-auto w-[210px] md:w-[min(100%,260px)]"
+              width={280}
+              height={313}
+              className="mx-auto h-auto w-[170px] md:mx-0 md:w-[min(100%,250px)]"
             />
           </h2>
           <div className="space-y-5 text-base font-light leading-relaxed text-white/75 sm:text-lg">
@@ -100,6 +101,13 @@ export default function CompanyPage() {
               <p key={p}>{p}</p>
             ))}
             <p className="pt-2 text-sm font-medium text-white">— {STORY.signature}</p>
+            <Image
+              src="/images/brand/tezzeract-wordmark.png"
+              alt="Tezzeract"
+              width={645}
+              height={89}
+              className="h-auto w-[210px]"
+            />
           </div>
         </div>
       </section>
@@ -173,13 +181,15 @@ export default function CompanyPage() {
         </ul>
       </section>
 
-      {/* Behind the scenes: candid photos in a loose grid. */}
-      <section className="pt-16">
-        <div className="px-4">
-          <SectionHeading intro="A look at the days that go into ToteDrive.">Behind the scenes</SectionHeading>
-        </div>
-        <BehindTheScenes hero={GALLERY_HERO} photos={GALLERY} />
-      </section>
+      {/* Hidden for now: candid photos in a loose grid. Set SHOW_BEHIND_THE_SCENES to true to bring it back. */}
+      {SHOW_BEHIND_THE_SCENES && (
+        <section className="pt-16">
+          <div className="px-4">
+            <SectionHeading intro="A look at the days that go into ToteDrive.">Behind the scenes</SectionHeading>
+          </div>
+          <BehindTheScenes hero={GALLERY_HERO} photos={GALLERY} />
+        </section>
+      )}
 
       {/* Hidden for now: client logos, testimonials and client stories. Set SHOW_CLIENT_SECTIONS
           to true to bring them back. */}

@@ -408,3 +408,92 @@ html.tz-cursor-on select {
 h2[data-reveal="pending"] {
   opacity: 0;
 }
+
+/* Border beam: a small light that travels around the edge of a card (the waitlist form). The edge is
+   a conic gradient whose start angle is animated; a mask cuts out the middle so only the border
+   shows, and a blurred copy behind it makes the glow. With reduced motion the light stays still. */
+@property --tz-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.tz-beam {
+  position: relative;
+}
+.tz-beam::before,
+.tz-beam::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--tz-beam-angle),
+    transparent 0 62%,
+    rgb(0 169 238 / 0.9) 80%,
+    #ffffff 90%,
+    transparent 96% 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: tz-beam-spin 6s linear infinite;
+  pointer-events: none;
+}
+.tz-beam::after {
+  filter: blur(5px);
+  opacity: 0.7;
+}
+@keyframes tz-beam-spin {
+  to {
+    --tz-beam-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-beam::before,
+  .tz-beam::after {
+    animation: none;
+  }
+}
+
+/* Gradient edge for the waitlist form's fields: a blue-to-fade border that fades in when the field
+   (or anything inside it) has focus. Same masking trick as the border beam above. */
+.tz-field-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  padding: 1px;
+  background: linear-gradient(100deg, #00a9ee 0%, #1a5aff 55%, rgb(26 90 255 / 0.12) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+  pointer-events: none;
+}
+.tz-field-edge:focus-within::before {
+  opacity: 1;
+}
+
+/* Slow "breathing" glow behind the waitlist form: it swells and fades back, about every 7 seconds. */
+@keyframes tz-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+.tz-breathe {
+  animation: tz-breathe 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-breathe {
+    animation: none;
+    opacity: 0.8;
+  }
+}

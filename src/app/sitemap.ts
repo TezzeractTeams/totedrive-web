@@ -8,7 +8,7 @@ import { INDUSTRIES, industryPath } from "@/lib/industries";
 import { LEGAL_DOCS, LEGAL_DRAFT } from "@/lib/legal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/pricing", "/contact", "/company", "/features", "/solutions",
+  const paths = ["/", "/pricing", "/contact", "/waitlist", "/company", "/features", "/solutions",
     ...COMPETITORS.map((c) => comparisonPath(c.slug)),
     ...SOLUTIONS.map((s) => solutionPath(s.slug)),
     ...PRODUCT_PAGES.map((p) => `/product/${p.slug}`),
@@ -17,5 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Listed once approved; until then they're marked noindex.
     ...(LEGAL_DRAFT ? [] : LEGAL_DOCS.map((d) => `/${d.slug}`)),
   ];
-  return paths.map((path) => ({ url: new URL(path, SITE_URL).toString() }));
+  const lastModified = new Date();
+  return paths.map((path) => ({ url: new URL(path, SITE_URL).toString(), lastModified }));
 }

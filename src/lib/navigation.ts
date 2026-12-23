@@ -49,9 +49,6 @@ export interface NavMenu {
   groups: NavGroup[];
 }
 
-/** Where items without their own page go for now. */
-const CONTACT = "/contact";
-
 export const NAV_MENUS: NavMenu[] = [
   {
     id: "product",
@@ -69,8 +66,8 @@ export const NAV_MENUS: NavMenu[] = [
       {
         heading: "Features",
         items: [
-          { label: "AI Search", icon: Sparkles, href: CONTACT, soon: true },
-          { label: "Store in a selected region", icon: Globe, href: CONTACT, soon: true },
+          { label: "AI Search", icon: Sparkles, href: "/coming-soon/ai-search", soon: true },
+          { label: "Store in a selected region", icon: Globe, href: "/coming-soon/store-in-a-selected-region", soon: true },
           { label: "Collaborate", icon: Users, href: "/product/collaborate" },
           { label: "Organize", icon: FolderTree, href: "/product/organize" },
         ],

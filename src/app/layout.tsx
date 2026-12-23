@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./light-preview.css";
 import { Figtree } from "next/font/google";
@@ -6,12 +6,13 @@ import { cn } from "@/lib/utils";
 import SmoothScroll from "@/components/SmoothScroll";
 import HeadingReveal from "@/components/HeadingReveal";
 import CustomCursor from "@/components/landing/CustomCursor";
-import WaitlistModal from "@/components/landing/WaitlistModal";
 import { SITE_URL } from "@/lib/site";
 
 // Brand primary typeface. It also backs --font-manrope (see globals.css), which the
 // component-library headings and a few scenes still reference by that name.
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
+
+export const viewport: Viewport = { themeColor: "#111111" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,7 +40,6 @@ export default function RootLayout({
         <CustomCursor />
         <HeadingReveal />
         {children}
-        <WaitlistModal />
       </body>
     </html>
   );

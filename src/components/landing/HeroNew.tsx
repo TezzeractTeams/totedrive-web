@@ -23,7 +23,7 @@ import { FeatureCopy, SharingCursors, FeaturesStatic } from "@/components/landin
 import { SyncBeams, SyncDevices } from "@/components/landing/SyncScene";
 import SlidingNumber from "@/components/landing/SlidingNumber";
 import AuroraBackground from "@/components/landing/AuroraBackground";
-import { BASE_RATE, monthlyPrice } from "@/lib/pricing";
+import { BASE_RATE, formatPrice, monthlyPrice } from "@/lib/pricing";
 import { SecurityBackdrop, SecurityFront } from "@/components/landing/SecurityScene";
 import HeroDriveWindow, { windowTop } from "@/components/landing/HeroDriveWindow";
 import {
@@ -214,7 +214,7 @@ function HeroCopy({
 
       <Reveal order={3} animate={animate}>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href="#get-started">
+          <a href="/waitlist">
             <TezzeractButton>Get started free</TezzeractButton>
           </a>
           <a href="#calculator">
@@ -455,7 +455,7 @@ function CostReadout({
   };
   useMotionValueEvent(progress, "change", () => {
     const gb = stored();
-    const next = { price: monthlyPrice(gb).toFixed(2), gb: gb.toFixed(1) };
+    const next = { price: formatPrice(monthlyPrice(gb)), gb: gb.toFixed(1) };
     setText((prev) => (prev.price === next.price && prev.gb === next.gb ? prev : next));
   });
 

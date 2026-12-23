@@ -92,7 +92,7 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
             {solution.intro}
           </TezzeractText>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href={solution.cta?.href ?? "#get-started"}>
+            <a href={solution.cta?.href ?? "/waitlist"}>
               <TezzeractButton>{solution.cta?.label ?? "Get started free"}</TezzeractButton>
             </a>
             <a href="#calculator">
