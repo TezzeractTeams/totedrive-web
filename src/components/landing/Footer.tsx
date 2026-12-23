@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import BackToTop from "@/components/landing/BackToTop";
+import FooterMark from "@/components/landing/FooterMark";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { PRODUCT_PAGES } from "@/lib/product";
 
@@ -46,12 +47,7 @@ export default function Footer() {
         >
           Storage that follows
           <span className="flex items-center justify-center gap-[0.18em]">
-            <span
-              aria-hidden
-              className="relative inline-grid size-[0.95em] shrink-0 place-items-center rounded-[28%] bg-[linear-gradient(135deg,#00A8EE_0%,#00378A_100%)] text-white shadow-[0_0.12em_0.4em_-0.1em_rgba(26,90,255,0.65),inset_0_1px_0_rgba(255,255,255,0.35)]"
-            >
-              <img src="/images/brand/totedrive-icon-white.svg" alt="" width={266} height={229} className="h-auto w-[56%]" />
-            </span>
+            <FooterMark />
             <span>your files</span>
           </span>
         </h2>
