@@ -3,17 +3,32 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// Entrance for the waitlist form card: it starts lower down, hidden behind the app window below it
-// (which is drawn in front), and rises into place while fading in.
+// Entrance used on the waitlist page: a block starts lower down and invisible, then rises into place
+// while fading in. The page chains three of them (form, countdown, app window) with growing delays.
 
-export default function RiseFromBehind({ className, children }: { className?: string; children: ReactNode }) {
+export default function RiseFromBehind({
+  className,
+  children,
+  delay = 0.25,
+  distance = 110,
+  duration = 1.1,
+  hidden,
+}: {
+  className?: string;
+  children: ReactNode;
+  delay?: number;
+  distance?: number;
+  duration?: number;
+  hidden?: boolean;
+}) {
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { y: 110, opacity: 0 }}
+      aria-hidden={hidden || undefined}
+      initial={reduceMotion ? false : { y: distance, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1.1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

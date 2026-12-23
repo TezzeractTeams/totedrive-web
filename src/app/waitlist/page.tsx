@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/landing/Navbar";
 import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
+import Countdown from "@/components/landing/Countdown";
 import FloatingImage from "@/components/landing/FloatingImage";
 import RiseFromBehind from "@/components/landing/RiseFromBehind";
 import WaitlistForm from "@/components/landing/WaitlistForm";
@@ -60,12 +61,20 @@ export default function WaitlistPage() {
         </div>
 
         {/* The form rises from behind the app window (drawn in front). The card has no fill or border now. */}
-        <RiseFromBehind className="relative z-0 mx-auto mt-2 w-full max-w-lg p-6 pb-36 sm:p-9 sm:pb-40">
+        <RiseFromBehind className="relative z-0 mx-auto mt-2 w-full max-w-lg p-6 pb-20 sm:p-9 sm:pb-24">
+          {/* Breathing blue glow behind the fields. */}
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-[-125px] -z-10 h-[440px] w-[min(900px,170%)] -translate-x-1/2">
+            <div className="tz-breathe size-full rounded-full bg-[radial-gradient(closest-side,rgba(0,169,238,0.8),rgba(0,100,230,0.42)_55%,transparent)] blur-3xl" />
+          </div>
           <WaitlistForm />
+          {/* The page builds in order: form, then the countdown, then the app window. */}
+          <RiseFromBehind className="mt-14 sm:-mx-16" delay={1} distance={40} duration={1}>
+            <Countdown />
+          </RiseFromBehind>
         </RiseFromBehind>
 
         {/* A look at the app below the form, fading out at the bottom. */}
-        <div aria-hidden className="relative z-10 mx-auto -mt-12 w-full max-w-[1000px]">
+        <RiseFromBehind hidden className="relative z-10 mx-auto -mt-12 w-full max-w-[1000px]" delay={1.75} distance={90} duration={1.2}>
           <div className="pointer-events-none absolute left-1/2 top-[8%] h-[70%] w-[80%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,169,238,0.35),rgba(0,55,138,0.15)_60%,transparent)] blur-2xl" />
           <div
             className="td-frame relative h-[340px] overflow-hidden rounded-[22px] border border-white/10 p-1 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] sm:h-[420px] md:rounded-[30px] md:p-1.5"
@@ -73,7 +82,7 @@ export default function WaitlistPage() {
           >
             <DriveApp className="rounded-[18px] md:rounded-[24px]" />
           </div>
-        </div>
+        </RiseFromBehind>
       </section>
 
       <Footer />

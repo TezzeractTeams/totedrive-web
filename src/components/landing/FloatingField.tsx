@@ -4,7 +4,7 @@
 // .tz-field-edge in globals.css) and turns red after the visitor leaves it with a bad value.
 
 export const FIELD =
-  "peer h-14 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 pb-1 pt-5 text-base font-light text-white placeholder:text-transparent outline-none transition-[border-color,background-color] duration-500 ease-out hover:border-white/25 focus:border-transparent focus:bg-white/[0.07] user-invalid:border-red-400/70";
+  "peer h-14 w-full rounded-xl border border-white/10 bg-[#050d1b]/70 px-4 pb-1 pt-5 text-base font-light text-white placeholder:text-transparent outline-none transition-[border-color,background-color] shadow-[inset_0_1px_0_rgba(255,255,255,0.04),inset_0_2px_10px_rgba(0,0,0,0.35)] duration-500 ease-out hover:border-white/25 focus:border-transparent focus:bg-[#081426]/80 user-invalid:border-red-400/70";
 
 const LABEL_MOVED =
   "peer-focus:top-3.5 peer-focus:text-xs peer-focus:text-[#5BC4F5] peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-white/60";

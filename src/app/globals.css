@@ -475,3 +475,25 @@ h2[data-reveal="pending"] {
 .tz-field-edge:focus-within::before {
   opacity: 1;
 }
+
+/* Slow "breathing" glow behind the waitlist form: it swells and fades back, about every 7 seconds. */
+@keyframes tz-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+.tz-breathe {
+  animation: tz-breathe 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-breathe {
+    animation: none;
+    opacity: 0.8;
+  }
+}
