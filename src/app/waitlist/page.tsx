@@ -36,14 +36,14 @@ export default function WaitlistPage() {
           src="/images/how-it-works/signup.webp"
           alt=""
           priority
-          className="hidden h-[clamp(150px,17.5vw,260px)] w-[clamp(150px,17.5vw,260px)] lg:block left-[0.4%] top-1"
+          className="hidden h-[clamp(180px,22vw,330px)] w-[clamp(180px,22vw,330px)] lg:block left-[0.5%] top-[150px]"
         />
         <FloatingImage
           src="/images/how-it-works/upload.webp"
           alt=""
           index={1}
           priority
-          className="hidden h-[clamp(160px,18.5vw,270px)] w-[clamp(160px,18.5vw,270px)] lg:block right-[1%] top-[70px]"
+          className="hidden h-[clamp(190px,23vw,340px)] w-[clamp(190px,23vw,340px)] lg:block right-[0.5%] top-[250px]"
         />
 
         <div className="relative mx-auto max-w-3xl">

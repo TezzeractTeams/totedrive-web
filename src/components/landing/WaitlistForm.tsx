@@ -3,40 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
+import { Field } from "@/components/landing/FloatingField";
 
 // Waitlist form for the /waitlist page: first name, last name and email, saved to the Brevo list
 // through /api/waitlist.
-
-// Floating labels: the label sits inside the field and slides up when the field is focused or has
-// text. The empty placeholder (" ") is what lets CSS tell an empty field from a filled one. The field
-// gets a blue gradient edge on focus (see .tz-field-edge in globals.css), and turns red after the
-// visitor leaves it with a bad value.
-const FIELD =
-  "peer h-14 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 pb-1 pt-5 text-base font-light text-white placeholder:text-transparent outline-none transition-[border-color,background-color] duration-500 ease-out hover:border-white/25 focus:border-transparent focus:bg-white/[0.07] user-invalid:border-red-400/70";
-
-const LABEL =
-  "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 origin-left text-base font-light text-white/45 transition-all duration-300 ease-out peer-focus:top-3.5 peer-focus:text-xs peer-focus:text-[#5BC4F5] peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-white/60";
-
-function Field({
-  name,
-  label,
-  type = "text",
-  autoComplete,
-}: {
-  name: string;
-  label: string;
-  type?: string;
-  autoComplete: string;
-}) {
-  return (
-    <div className="tz-field-edge relative">
-      <input id={name} name={name} type={type} required autoComplete={autoComplete} placeholder=" " className={FIELD} />
-      <label htmlFor={name} className={LABEL}>
-        {label}
-      </label>
-    </div>
-  );
-}
 
 export default function WaitlistForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -94,12 +64,17 @@ export default function WaitlistForm() {
           {error}
         </p>
       )}
-      <TezzeractButton type="submit" disabled={status === "sending"} className="mt-1 w-full">
-        {status === "sending" ? "Joining…" : "Join the waitlist"}
-      </TezzeractButton>
       <p className="text-center text-xs font-light text-white/45">
         We&apos;ll only use your details to tell you when ToteDrive is ready. No spam.
       </p>
+      <TezzeractButton
+        type="submit"
+        disabled={status === "sending"}
+        className="mx-auto mt-1 h-9 max-h-9 px-4 py-2 text-base font-normal tracking-[-0.03em] before:rounded-[inherit]"
+        style={{ borderRadius: 15 }}
+      >
+        {status === "sending" ? "Joining…" : "Join the waitlist"}
+      </TezzeractButton>
     </form>
   );
 }
