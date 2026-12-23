@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/landing/Navbar";
+import { JsonLd, breadcrumbs, pageMeta } from "@/lib/seo";
 import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import PricingComparison from "@/components/landing/Pricing";
@@ -10,14 +11,16 @@ import { TezzeractText } from "@/components/ui/TezzeractText";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import ProductFeatures from "@/components/landing/ProductFeatures";
 
-export const metadata: Metadata = {
-  title: "Pricing — ToteDrive",
+export const metadata: Metadata = pageMeta({
+  title: "ToteDrive Pricing — Pay Only for the Storage You Use",
   description: "Simple, pay-as-you-go file storage. No subscriptions, no tiers, no minimums.",
-};
+  path: "/pricing",
+});
 
 export default function PricingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <JsonLd data={breadcrumbs([["Home", "/"], ["Pricing", "/pricing"]])} />
       <Navbar />
 
       {/* Hero Header */}

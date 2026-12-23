@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/landing/Navbar";
+import { JsonLd, breadcrumbs, pageMeta } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import ContactForm from "@/components/landing/ContactForm";
@@ -23,10 +25,12 @@ const SOCIAL_ICONS = {
   X: RiTwitterXFill,
 };
 
-export const metadata: Metadata = {
-  title: "Contact — ToteDrive",
-  description: "Questions about pay-as-you-go storage? Write to the Tezzeract team.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact ToteDrive — Talk to the Tezzeract Team",
+  description:
+    "Questions about pricing, a problem with your files, or just an idea? Write to the Tezzeract team and a real person will reply within a day.",
+  path: "/contact",
+});
 
 const DETAILS = [
   { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, Icon: IconMail },
@@ -37,6 +41,12 @@ const DETAILS = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <JsonLd
+        data={[
+          breadcrumbs([["Home", "/"], ["Contact", "/contact"]]),
+          { "@context": "https://schema.org", "@type": "ContactPage", name: "Contact ToteDrive", url: new URL("/contact", SITE_URL).toString() },
+        ]}
+      />
       <Navbar />
 
       <section className="relative overflow-hidden px-6 pt-32 pb-24 md:pt-36">

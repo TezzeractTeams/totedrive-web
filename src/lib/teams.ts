@@ -894,7 +894,7 @@ export const TEAMS: TeamPage[] = [
     summary: "Handbooks for everyone, personnel files for a few, records kept for years.",
     metaTitle: "Cloud Storage for HR Teams | ToteDrive",
     metaDescription:
-      "Share handbooks and onboarding packs, keep personnel files limited to the right people, and keep records for years in the Vault. Encrypted in transit and at rest.",
+      "Share handbooks and onboarding packs, keep personnel files limited to the right people, and keep records in the Vault. Encrypted in transit and at rest.",
     heading: "People files, shared carefully and kept for years",
     intro:
       "Handbooks everyone should read, personnel files only a few should see, and records you must keep for years. ToteDrive handles all three, without the worry.",

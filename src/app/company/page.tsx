@@ -17,7 +17,7 @@ import { SITE_NAME } from "@/lib/site";
 import { TEAM } from "@/lib/team";
 import { CASES, CLIENTS, GALLERY, GALLERY_HERO, STORY, TESTIMONIALS, VALUES } from "@/lib/company";
 
-const title = "Company — ToteDrive";
+const title = "About ToteDrive — Meet the Tezzeract Team";
 const description = "Meet the Tezzeract team behind ToteDrive, pay-as-you-go cloud storage.";
 
 export const metadata: Metadata = {

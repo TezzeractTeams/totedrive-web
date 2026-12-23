@@ -134,7 +134,7 @@ export const INDUSTRIES: TeamPage[] = [
     name: "Media",
     audience: "media companies",
     summary: "Photo and video archives, freelance contributors and deadlines that don't move.",
-    metaTitle: "Cloud Storage for Media Companies & Publishers | ToteDrive",
+    metaTitle: "Cloud Storage for Media & Publishing | ToteDrive",
     metaDescription:
       "Storage for publishers, newsrooms and podcast teams: freelancers upload to one folder, partners download by link, and the back catalogue stays in one place.",
     heading: "Storage for media teams with a deadline every day",
@@ -255,9 +255,9 @@ export const INDUSTRIES: TeamPage[] = [
     name: "AV Production",
     audience: "AV production companies",
     summary: "Show files, footage and client deliverables for events and productions.",
-    metaTitle: "Cloud Storage for AV & Event Production Companies | ToteDrive",
+    metaTitle: "Cloud Storage for AV & Event Production | ToteDrive",
     metaDescription:
-      "Storage for AV and event production: show files and footage in one place, crew access per event, client delivery by link, and a bill that shrinks when you clear out.",
+      "Storage for AV and event production: show files in one place, crew access per event, client delivery by link, and a bill that shrinks when you clear out.",
     heading: "Every show file, crew member and delivery in one place",
     intro:
       "Show files, stage plans, playback content and the footage you capture on the day. ToteDrive gets it all to the right crew before the event, to the client after it, and keeps it safe once the show is over.",
@@ -497,7 +497,7 @@ export const INDUSTRIES: TeamPage[] = [
     name: "Education",
     audience: "schools, colleges and training providers",
     summary: "Course materials and recordings for learners, staff files kept apart, past terms kept in the Vault.",
-    metaTitle: "Cloud Storage for Schools, Colleges & Training Providers | ToteDrive",
+    metaTitle: "Cloud Storage for Schools & Training Providers | ToteDrive",
     metaDescription:
       "Share course materials and lecture recordings view-only, keep staff files separate, and keep past terms in the Vault. Pay per GB, nothing to install.",
     heading: "Course materials for learners, staff files kept apart",

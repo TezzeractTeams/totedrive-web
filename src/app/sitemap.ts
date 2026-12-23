@@ -17,5 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Listed once approved; until then they're marked noindex.
     ...(LEGAL_DRAFT ? [] : LEGAL_DOCS.map((d) => `/${d.slug}`)),
   ];
-  return paths.map((path) => ({ url: new URL(path, SITE_URL).toString() }));
+  const lastModified = new Date();
+  return paths.map((path) => ({ url: new URL(path, SITE_URL).toString(), lastModified }));
 }

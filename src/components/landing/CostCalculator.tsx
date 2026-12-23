@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useSpring } from "motion/react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import SlidingNumber from "@/components/landing/SlidingNumber";
-import { formatGb, formatRate, monthlyPrice } from "@/lib/pricing";
+import { formatGb, formatPrice, formatRate, monthlyPrice } from "@/lib/pricing";
 
 /** What people store, with a typical size. Picking one moves the slider there; moving the slider
  *  afterwards changes only the size, so the pick stays selected. */
@@ -126,7 +126,9 @@ const MAX_GB = 10000;
 
 function sliderToGb(t: number) {
   const raw = MIN_GB * Math.pow(MAX_GB / MIN_GB, t / 100);
-  const step = raw < 10 ? 1 : raw < 100 ? 5 : raw < 1000 ? 10 : 100;
+  // Tidy values only, so the label and the price agree: whole GB under 10, then steps of 5 GB, 50 GB
+  // and 500 GB (0.5 TB).
+  const step = raw < 10 ? 1 : raw < 100 ? 5 : raw < 1000 ? 50 : 500;
   return Math.min(MAX_GB, Math.max(MIN_GB, Math.round(raw / step) * step));
 }
 
@@ -158,7 +160,7 @@ export default function CostCalculator({
   const [picked, setPicked] = useState(() => closestPreset(initialGb));
 
   const gb = sliderToGb(position);
-  const totalText = monthlyPrice(gb).toFixed(2);
+  const totalText = formatPrice(monthlyPrice(gb));
 
   return (
     <section

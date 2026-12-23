@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./light-preview.css";
 import { Figtree } from "next/font/google";
@@ -11,6 +11,8 @@ import { SITE_URL } from "@/lib/site";
 // Brand primary typeface. It also backs --font-manrope (see globals.css), which the
 // component-library headings and a few scenes still reference by that name.
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
+
+export const viewport: Viewport = { themeColor: "#111111" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
