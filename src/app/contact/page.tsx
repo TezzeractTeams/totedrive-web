@@ -123,7 +123,9 @@ export default function ContactPage() {
                     <li key={name}>
                       <a
                         href={href}
-                        aria-label={name}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${name} (opens in a new tab)`}
                         className="block transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_12px_rgba(0,169,238,0.8)]"
                       >
                         <Icon aria-hidden className="h-7 w-7 text-white" />
